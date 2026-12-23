@@ -1,0 +1,22 @@
+# User-specific/build artifacts
+.DS_Store
+**/xcuserdata/
+*.xcuserstate
+**/DerivedData/
+Build*/
+*.app
+*.appex
+*.ipa
+*.xcarchive
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.log
+# Downloaded source content: local non-commercial build only.
+sources/
+AyahApp/QuranLibrary.json
+Shared/Ayahs.json
+# Regenerable artwork
+Artwork/Ayah.iconset/
+
+LICENSE_PROPOSED.md

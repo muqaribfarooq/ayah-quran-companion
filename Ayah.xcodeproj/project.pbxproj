@@ -1,0 +1,603 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = "1";
+	"classes" = {
+	};
+	"objectVersion" = "56";
+	"objects" = {
+		"0078510F0C5BB1DAD0D078D9" = {
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"3F5FDAC5171AAF930783B056",
+				"5A87F01396A292E1416339C7",
+				"39C9A2D6ACFD1E7B5F7E9916",
+				"25EAAF1B23F43F3927B5CD94",
+				"56D9F24B5A3CC19145D5248C",
+				"19EC8BBB484905391819FF55",
+			);
+			"isa" = "PBXResourcesBuildPhase";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"00953A77A3C594BD9284AD70" = {
+			"fileRef" = "B7B747D29AE8B72BD4F609FA";
+			"isa" = "PBXBuildFile";
+			"settings" = {
+				"ATTRIBUTES" = (
+					"RemoveHeadersOnCopy",
+					"CodeSignOnCopy",
+				);
+			};
+		};
+		"0E4F378B35D3A856A4C9D55C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.json";
+			"path" = "Shared/Ayahs.json";
+			"sourceTree" = "<group>";
+		};
+		"127C3AD1D0D89174517EF158" = {
+			"buildSettings" = {
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = "AppIcon";
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphonesimulator*]" = "AppIcon";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "5";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_FILE[sdk=macosx*]" = "AyahApp/Info.plist";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Ayah";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.reference";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"MARKETING_VERSION" = "2.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"TARGETED_DEVICE_FAMILY" = "2";
+			};
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+		};
+		"15466BF86B1F0CEE626F2E51" = {
+			"fileRef" = "A80FA63CE0173BD9EEAEDBE6";
+			"isa" = "PBXBuildFile";
+		};
+		"19B50549CB8646837AD51123" = {
+			"fileRef" = "0E4F378B35D3A856A4C9D55C";
+			"isa" = "PBXBuildFile";
+		};
+		"1A88303523AE34C89FC9F16B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AyahApp/Library.swift";
+			"sourceTree" = "<group>";
+		};
+		"1EE30FE5E4935E04F4D20BA2" = {
+			"buildSettings" = {
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "5";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"INFOPLIST_FILE" = "AyahWidget/Info.plist";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"MARKETING_VERSION" = "2.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah.widget";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SKIP_INSTALL" = "YES";
+				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"TARGETED_DEVICE_FAMILY" = "2";
+			};
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+		};
+		"22440DA4D3A0F3A1A303D075" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"path" = "Shared/Sandbox.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"2486318376C18ACE34C9C9EB" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Shared/AyahCard.swift";
+			"sourceTree" = "<group>";
+		};
+		"24B7DFA423B1C8A2130AE03E" = {
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"SDKROOT" = "auto";
+				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "2";
+			};
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+		};
+		"25EAAF1B23F43F3927B5CD94" = {
+			"fileRef" = "3D93FB9F0BA8F091606155EA";
+			"isa" = "PBXBuildFile";
+		};
+		"2B1DC18E6E95FA5E000F4C5F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AyahWidget/AyahWidget.swift";
+			"sourceTree" = "<group>";
+		};
+		"2FD1E072F58E49D9B11094E3" = {
+			"fileRef" = "2486318376C18ACE34C9C9EB";
+			"isa" = "PBXBuildFile";
+		};
+		"3019374F9D2A05E7710C2F6B" = {
+			"fileRef" = "85640FC55ECB201B9A0680F5";
+			"isa" = "PBXBuildFile";
+		};
+		"34B08EEF98A99F559D763FE3" = {
+			"fileRef" = "D5F4D2F80D3FCAAB5A3DA031";
+			"isa" = "PBXBuildFile";
+		};
+		"371D27A2B97CE39DA7141D97" = {
+			"buildSettings" = {
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "5";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"INFOPLIST_FILE" = "AyahWidget/Info.plist";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"MARKETING_VERSION" = "2.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah.widget";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SKIP_INSTALL" = "YES";
+				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"TARGETED_DEVICE_FAMILY" = "2";
+			};
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+		};
+		"387B70C8FD30894FFE220911" = {
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"19B50549CB8646837AD51123",
+				"15466BF86B1F0CEE626F2E51",
+				"0856DC7C4A635885C77A8536",
+			);
+			"isa" = "PBXResourcesBuildPhase";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"38CAA02D5305D3F82E66D723" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "AyahApp/Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"39C9A2D6ACFD1E7B5F7E9916" = {
+			"fileRef" = "56683FA2472D437CD58B181E";
+			"isa" = "PBXBuildFile";
+		};
+		"3D93FB9F0BA8F091606155EA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "image.icns";
+			"path" = "AyahApp/Ayah.icns";
+			"sourceTree" = "<group>";
+		};
+		"3F5FDAC5171AAF930783B056" = {
+			"fileRef" = "0E4F378B35D3A856A4C9D55C";
+			"isa" = "PBXBuildFile";
+		};
+		"40609A412964FFB79DAE9C3A" = {
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"SDKROOT" = "auto";
+				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "2";
+			};
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+		};
+		"41A1E27131AD1F0D6F8672CF" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "AyahApp/AyahApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"44D5D86F05212F277F5F60FF" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "AyahWidget/Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"56683FA2472D437CD58B181E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.json";
+			"path" = "AyahApp/QuranLibrary.json";
+			"sourceTree" = "<group>";
+		};
+		"56D9F24B5A3CC19145D5248C" = {
+			"fileRef" = "38CAA02D5305D3F82E66D723";
+			"isa" = "PBXBuildFile";
+		};
+		"5A87F01396A292E1416339C7" = {
+			"fileRef" = "A80FA63CE0173BD9EEAEDBE6";
+			"isa" = "PBXBuildFile";
+		};
+		"60EAB7C613FB712266FD6597" = {
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = "0";
+			"isa" = "PBXFileReference";
+			"path" = "Ayah.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"63DCC8C0B4AD9C20BADB6A83" = {
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"3019374F9D2A05E7710C2F6B",
+				"CA01AFD0F4481A9C487E4359",
+				"EBFA24CEE0D607FA11EAB9A1",
+				"34B08EEF98A99F559D763FE3",
+			);
+			"isa" = "PBXSourcesBuildPhase";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"76A0662AA19173AC0734042E" = {
+			"buildActionMask" = "2147483647";
+			"files" = (
+				"F9B71434D0F229DA8D6B82DB",
+				"2FD1E072F58E49D9B11094E3",
+				"E9D600A537A6305A1037F04E",
+				"D2F4E9A61CFCA2A69F816114",
+				"9BA777C5BE22E4D097122C31",
+			);
+			"isa" = "PBXSourcesBuildPhase";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"7E64DE44241236DFC556C87E" = {
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"isa" = "PBXFrameworksBuildPhase";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"80D1BB1B614719CC2E4D7C74" = {
+			"buildConfigurationList" = "A38136005D9A70F1BE02091A";
+			"buildPhases" = (
+				"76A0662AA19173AC0734042E",
+				"7E64DE44241236DFC556C87E",
+				"0078510F0C5BB1DAD0D078D9",
+				"BE489A7AE058B482CE15F25D",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"CE311ABE7BBCB35898A8AC0B",
+			);
+			"isa" = "PBXNativeTarget";
+			"name" = "Ayah";
+			"productName" = "Ayah";
+			"productReference" = "60EAB7C613FB712266FD6597";
+			"productType" = "com.apple.product-type.application";
+		};
+		"85640FC55ECB201B9A0680F5" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Shared/Ayah.swift";
+			"sourceTree" = "<group>";
+		};
+		"88E8454A5500CAFD25EF1E3B" = {
+			"buildSettings" = {
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = "AppIcon";
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphonesimulator*]" = "AppIcon";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
+				"CODE_SIGN_IDENTITY" = "-";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "5";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_FILE[sdk=macosx*]" = "AyahApp/Info.plist";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Ayah";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.reference";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"MARKETING_VERSION" = "2.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"TARGETED_DEVICE_FAMILY" = "2";
+			};
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+		};
+		"9BA777C5BE22E4D097122C31" = {
+			"fileRef" = "1A88303523AE34C89FC9F16B";
+			"isa" = "PBXBuildFile";
+		};
+		"9D5B6F884AFB008AC4920E06" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "AyahApp/Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"A38136005D9A70F1BE02091A" = {
+			"buildConfigurations" = (
+				"127C3AD1D0D89174517EF158",
+				"88E8454A5500CAFD25EF1E3B",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+			"isa" = "XCConfigurationList";
+		};
+		"A80FA63CE0173BD9EEAEDBE6" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Shared/NOTICE.txt";
+			"sourceTree" = "<group>";
+		};
+		"B7B747D29AE8B72BD4F609FA" = {
+			"explicitFileType" = "wrapper.app-extension";
+			"includeInIndex" = "0";
+			"isa" = "PBXFileReference";
+			"path" = "AyahWidget.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"BE489A7AE058B482CE15F25D" = {
+			"buildActionMask" = "2147483647";
+			"dstPath" = "";
+			"dstSubfolderSpec" = "13";
+			"files" = (
+				"00953A77A3C594BD9284AD70",
+			);
+			"isa" = "PBXCopyFilesBuildPhase";
+			"name" = "Embed App Extensions";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"C696857BA8D99D9D3FD03A63" = {
+			"buildConfigurations" = (
+				"1EE30FE5E4935E04F4D20BA2",
+				"371D27A2B97CE39DA7141D97",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+			"isa" = "XCConfigurationList";
+		};
+		"CA01AFD0F4481A9C487E4359" = {
+			"fileRef" = "2486318376C18ACE34C9C9EB";
+			"isa" = "PBXBuildFile";
+		};
+		"CE311ABE7BBCB35898A8AC0B" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "D37683CC6F4FC2B5CE8F893B";
+			"targetProxy" = "D1CEA344353E26BA6F1565ED";
+		};
+		"D1CEA344353E26BA6F1565ED" = {
+			"containerPortal" = "F6F4DA8D93E88A08220E03B7";
+			"isa" = "PBXContainerItemProxy";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "D37683CC6F4FC2B5CE8F893B";
+			"remoteInfo" = "AyahWidget";
+		};
+		"D2F4E9A61CFCA2A69F816114" = {
+			"fileRef" = "D5F4D2F80D3FCAAB5A3DA031";
+			"isa" = "PBXBuildFile";
+		};
+		"D37683CC6F4FC2B5CE8F893B" = {
+			"buildConfigurationList" = "C696857BA8D99D9D3FD03A63";
+			"buildPhases" = (
+				"63DCC8C0B4AD9C20BADB6A83",
+				"F61D45624564B4FB4ACF2D54",
+				"387B70C8FD30894FFE220911",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"isa" = "PBXNativeTarget";
+			"name" = "AyahWidget";
+			"productName" = "AyahWidget";
+			"productReference" = "B7B747D29AE8B72BD4F609FA";
+			"productType" = "com.apple.product-type.app-extension";
+		};
+		"D567EBC7E7BFA1D0FEC0A634" = {
+			"buildConfigurations" = (
+				"40609A412964FFB79DAE9C3A",
+				"24B7DFA423B1C8A2130AE03E",
+			);
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Release";
+			"isa" = "XCConfigurationList";
+		};
+		"D5F4D2F80D3FCAAB5A3DA031" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Shared/Hijri.swift";
+			"sourceTree" = "<group>";
+		};
+		"E96857C58F716104CAEAD648" = {
+			"children" = (
+				"85640FC55ECB201B9A0680F5",
+				"2486318376C18ACE34C9C9EB",
+				"0E4F378B35D3A856A4C9D55C",
+				"A80FA63CE0173BD9EEAEDBE6",
+				"22440DA4D3A0F3A1A303D075",
+				"41A1E27131AD1F0D6F8672CF",
+				"2B1DC18E6E95FA5E000F4C5F",
+				"44D5D86F05212F277F5F60FF",
+				"FE0A091FDBFB3E9C31B7A1BD",
+				"D5F4D2F80D3FCAAB5A3DA031",
+				"1A88303523AE34C89FC9F16B",
+				"56683FA2472D437CD58B181E",
+				"3D93FB9F0BA8F091606155EA",
+				"9D5B6F884AFB008AC4920E06",
+				"38CAA02D5305D3F82E66D723",
+				"7AB6D82FCA1D45A6B1832000",
+			);
+			"isa" = "PBXGroup";
+			"sourceTree" = "<group>";
+		};
+		"E9D600A537A6305A1037F04E" = {
+			"fileRef" = "41A1E27131AD1F0D6F8672CF";
+			"isa" = "PBXBuildFile";
+		};
+		"EBFA24CEE0D607FA11EAB9A1" = {
+			"fileRef" = "2B1DC18E6E95FA5E000F4C5F";
+			"isa" = "PBXBuildFile";
+		};
+		"F61D45624564B4FB4ACF2D54" = {
+			"buildActionMask" = "2147483647";
+			"files" = (
+			);
+			"isa" = "PBXFrameworksBuildPhase";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"F6F4DA8D93E88A08220E03B7" = {
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = "YES";
+				"LastSwiftUpdateCheck" = "1600";
+				"LastUpgradeCheck" = "1600";
+				"TargetAttributes" = {
+					"80D1BB1B614719CC2E4D7C74" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+					"D37683CC6F4FC2B5CE8F893B" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+				};
+			};
+			"buildConfigurationList" = "D567EBC7E7BFA1D0FEC0A634";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = "0";
+			"isa" = "PBXProject";
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "E96857C58F716104CAEAD648";
+			"productRefGroup" = "FE0A091FDBFB3E9C31B7A1BD";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"80D1BB1B614719CC2E4D7C74",
+				"D37683CC6F4FC2B5CE8F893B",
+			);
+		};
+		"F9B71434D0F229DA8D6B82DB" = {
+			"fileRef" = "85640FC55ECB201B9A0680F5";
+			"isa" = "PBXBuildFile";
+		};
+		"FE0A091FDBFB3E9C31B7A1BD" = {
+			"children" = (
+				"60EAB7C613FB712266FD6597",
+				"B7B747D29AE8B72BD4F609FA",
+			);
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"7AB6D82FCA1D45A6B1832000" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "Shared/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"19EC8BBB484905391819FF55" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7AB6D82FCA1D45A6B1832000";
+		};
+		"0856DC7C4A635885C77A8536" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7AB6D82FCA1D45A6B1832000";
+		};
+	};
+	"rootObject" = "F6F4DA8D93E88A08220E03B7";
+}

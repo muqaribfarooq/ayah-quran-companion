@@ -1,2 +1,45 @@
-# ayah-quran-companion
-Native macOS and iPadOS Quran companion with offline reading, WidgetKit widgets, and adjustable Hijri dates.
+# Ayah | Quran companion for Mac & iPad
+
+A quiet, native Quran reader and desktop/Home Screen widget. Created by **[Muqarib Farooq](https://github.com/muqaribfarooq)**.
+
+![Ayah icon](Artwork/AyahLogo.png)
+
+## Features
+- Daily offline ayah widgets in Arabic, English and Urdu; separate Hijri date and combined widget.
+- Full Quran reader (114 surahs / 6,236 verses), multilingual search, verse information, bookmarks, exact reference search, copy ayah and continue reading.
+- Adjustable Hijri calendar: Kashmir, Pakistan and UK dated sighting references, tabular or Umm al-Qura estimates; ±2 days correction. Manual adjustment and estimate labels, not a live sighting service or automatic sunset date.
+- Sourced Islamic historical anniversaries within the Hijri section, with uncertainty labels and honest empty states.
+- Offline by design: no analytics, sign-in, advertisements or third-party SDKs.
+
+## Download and build
+| Platform | Source download | Installation |
+| --- | --- | --- |
+| macOS | [ZIP source for Mac](https://github.com/muqaribfarooq/ayah-quran-companion/archive/refs/heads/main.zip) | [Build on Mac](Docs/INSTALL_MAC.md) |
+| iPadOS | [ZIP source for iPad](https://github.com/muqaribfarooq/ayah-quran-companion/archive/refs/heads/main.zip) | [Build on your iPad](Docs/INSTALL_IPAD.md) |
+
+Both links download the same universal Xcode project, not a pre-signed app binary. Downloadable signed binaries will be considered after data redistribution rights, distribution signing, and real iPad testing are complete.
+
+## Build your local copy (free)
+Requires macOS with Xcode and Python 3. The app supports macOS 14+ and iPadOS 17+.
+
+1. Clone/download this source folder. Review the [Tanzil Arabic text license](https://tanzil.net/docs/Text_License) and [translation terms](https://tanzil.net/trans/) before proceeding. The included preparation route is for non-commercial use.
+2. In the project directory run:
+   ```sh
+   python3 Scripts/prepare_data.py --accept-terms
+   ```
+   This downloads source content once, verifies SHA-256 and verse IDs, and creates local ignored JSON files. Quran display text is not modified. If an upstream edition changes, the script stops rather than silently accepting it.
+3. Open Ayah.xcodeproj in Xcode. Select Ayah and My Mac, then Run. Right-click the desktop, choose Edit Widgets, and search Ayah.
+4. For iPad, connect your own iPad, choose it in Xcode, select the same personal development team for app and widget targets under Signing & Capabilities, then Run. Xcode may require Developer Mode. On the Home Screen, touch and hold, choose Edit → Add Widget → Ayah. The physical iPad has not yet been tested.
+5. Right-click (Mac) / touch and hold (iPad) the Hijri or combined widget to edit its calendar settings independently.
+
+## Verification
+The native Apple Silicon Mac app was installed and launched; the iPad simulator SDK and unsigned arm64 physical-device build compiled. No iPad simulator runtime or physical iPad was available to test the UI. Native Swift tests cover local Hijri dates, correction, expired reference fallback, historical lookup and complete Quran data decoding. Run:
+```sh
+xcrun swiftc -parse-as-library Shared/Ayah.swift Shared/Hijri.swift AyahApp/Library.swift Tests/HijriCheck.swift -o /tmp/AyahTests
+/tmp/AyahTests AyahApp/QuranLibrary.json
+```
+
+## Distribution
+This is a source project, not an App Store release. The build generated locally is for personal use. Public Mac binaries should be Developer ID signed and notarized, and public iPad distribution requires the appropriate Apple Developer Program distribution route. Do not disable Gatekeeper. Review all translation reuse rights before publishing any compiled binary containing them.
+
+[Data sources and terms](DATA_SOURCES.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md). Original app source code and project artwork are [MIT licensed](LICENSE); third-party Quran text, translations and metadata are not covered by MIT and are excluded from this repository.
