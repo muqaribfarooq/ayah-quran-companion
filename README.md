@@ -19,6 +19,19 @@ A quiet, native Quran reader and desktop/Home Screen widget. Created by **[Muqar
 
 Both links download the same universal Xcode project, not a pre-signed app binary. Downloadable signed binaries will be considered after data redistribution rights, distribution signing, and real iPad testing are complete.
 
+## Quick install from Terminal (Mac)
+
+Requires full Xcode (open it once to finish setup), Python 3, Git and macOS 14 or later. Read the [data sources and terms](DATA_SOURCES.md) before accepting them for local non-commercial use. Clone into a new folder, build the verified local DMG, and open it:
+
+```sh
+git clone https://github.com/muqaribfarooq/ayah-quran-companion.git &&
+cd ayah-quran-companion &&
+bash Scripts/build_mac_dmg.sh --accept-terms &&
+open dist/Ayah-Mac-Local-Test.dmg
+```
+
+Drag Ayah into Applications, then open it and add the widgets from Edit Widgets. If you already have Ayah installed, keep that copy until you choose to replace it. This builds the app on your own Mac; it does not download a prebuilt app, and no ChatGPT subscription is required. Homebrew distribution is not available yet.
+
 ## Build your local copy (free)
 Requires macOS with Xcode and Python 3. The app supports macOS 14+ and iPadOS 17+.
 
@@ -31,6 +44,9 @@ Requires macOS with Xcode and Python 3. The app supports macOS 14+ and iPadOS 17
 3. Open Ayah.xcodeproj in Xcode. Select Ayah and My Mac, then Run. Right-click the desktop, choose Edit Widgets, and search Ayah.
 4. For iPad, connect your own iPad, choose it in Xcode, select the same personal development team for app and widget targets under Signing & Capabilities, then Run. Xcode may require Developer Mode. On the Home Screen, touch and hold, choose Edit → Add Widget → Ayah. The physical iPad has not yet been tested.
 5. Right-click (Mac) / touch and hold (iPad) the Hijri or combined widget to edit its calendar settings independently.
+
+### Prefer a local DMG?
+After installing Xcode and reviewing the non-commercial data terms, use `bash Scripts/build_mac_dmg.sh --accept-terms`. It creates and verifies a local-only universal Mac disk image, without modifying your installed app.
 
 ## Verification
 The native Apple Silicon Mac app was installed and launched; the iPad simulator SDK and unsigned arm64 physical-device build compiled. No iPad simulator runtime or physical iPad was available to test the UI. Native Swift tests cover local Hijri dates, correction, expired reference fallback, historical lookup and complete Quran data decoding. Run:

@@ -20,3 +20,6 @@ Shared/Ayahs.json
 Artwork/Ayah.iconset/
 
 LICENSE_PROPOSED.md
+
+# Locally generated disk images and output
+dist/

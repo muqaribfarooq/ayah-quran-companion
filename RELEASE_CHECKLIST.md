@@ -5,7 +5,9 @@
 - [x] Hijri correction and expiry tests; history date lookup and empty-state tests.
 - [x] Privacy manifest, attributions, and source-only staging.
 - [x] Owner selected MIT for original app code and artwork.
-- [ ] Register public GitHub repository and approve the exact published source.
+- [x] Public source repository and versioned ZIP verified.
 - [ ] Device test on physical iPad and visual checks for narrow split-view layouts.
 - [ ] Verify data redistribution rights before making public downloadable app binaries.
 - [ ] Developer ID signing and notarization for direct Mac binary release; appropriate signed iPad distribution.
+
+- [x] Local universal DMG reproducible build script (not a distribution binary).
