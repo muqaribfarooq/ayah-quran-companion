@@ -28,3 +28,21 @@ bash Scripts/build_mac_dmg.sh --accept-terms
 ```
 
 After reviewing the data terms, the script downloads/validates the original editions, compiles a universal app, creates a compressed DMG, mounts it read-only to verify the app and widget and saves it to `dist/Ayah-Mac-Local-Test.dmg`. No existing installation is modified. This local development-signed package is not a notarized public binary; do not redistribute its translations.
+
+## Homebrew source builder (beta)
+
+This project's repository doubles as a third-party Homebrew tap. On macOS 14+, install full Xcode, open it once to complete setup, and run:
+
+```sh
+brew tap muqaribfarooq/ayah https://github.com/muqaribfarooq/ayah-quran-companion.git &&
+brew install muqaribfarooq/ayah/ayah-builder
+```
+
+Homebrew installs the checksum-pinned source and the `ayah-build` command (with Python 3.13). It does not download or install a compiled Ayah app. Review the [Quran data terms](../DATA_SOURCES.md) for non-commercial use; then, from a writable directory, run:
+
+```sh
+ayah-build --accept-terms && open Ayah-Mac-Local-Test.dmg
+```
+
+Drag Ayah into Applications, then add its widgets. The command builds and verifies the app locally from original sources, without replacing an existing DMG or installed app. The package is a third-party **source builder beta**, not an official Homebrew cask or signed public binary. The portable wrapper tests pass; full Homebrew installation on a Mac still needs verification. The same underlying DMG builder was previously tested on macOS. To remove the helper: `brew uninstall muqaribfarooq/ayah/ayah-builder` (this will not remove an Ayah app you copied manually).
+
