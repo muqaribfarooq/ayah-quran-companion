@@ -41,7 +41,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
 				"CODE_SIGN_IDENTITY" = "-";
 				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "6";
+				"CURRENT_PROJECT_VERSION" = "7";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
 				"GENERATE_INFOPLIST_FILE" = "YES";
@@ -66,7 +66,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				"MARKETING_VERSION" = "2.4";
+				"MARKETING_VERSION" = "2.4.1";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";
@@ -97,7 +97,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
 				"CODE_SIGN_IDENTITY" = "-";
 				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "6";
+				"CURRENT_PROJECT_VERSION" = "7";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
 				"GENERATE_INFOPLIST_FILE" = "NO";
@@ -118,7 +118,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				"MARKETING_VERSION" = "2.4";
+				"MARKETING_VERSION" = "2.4.1";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah.widget";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"SKIP_INSTALL" = "YES";
@@ -187,7 +187,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
 				"CODE_SIGN_IDENTITY" = "-";
 				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "6";
+				"CURRENT_PROJECT_VERSION" = "7";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
 				"GENERATE_INFOPLIST_FILE" = "NO";
@@ -208,7 +208,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				"MARKETING_VERSION" = "2.4";
+				"MARKETING_VERSION" = "2.4.1";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah.widget";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"SKIP_INSTALL" = "YES";
@@ -362,7 +362,7 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Shared/Sandbox.entitlements";
 				"CODE_SIGN_IDENTITY" = "-";
 				"CODE_SIGN_STYLE" = "Automatic";
-				"CURRENT_PROJECT_VERSION" = "6";
+				"CURRENT_PROJECT_VERSION" = "7";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = "YES";
 				"GENERATE_INFOPLIST_FILE" = "YES";
@@ -387,7 +387,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				"MARKETING_VERSION" = "2.4";
+				"MARKETING_VERSION" = "2.4.1";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "local.muqarib.ayah";
 				"PRODUCT_NAME" = "$(TARGET_NAME)";
 				"SUPPORTED_PLATFORMS" = "macosx iphoneos iphonesimulator";

@@ -19,9 +19,9 @@ import Foundation
         let catalog = try JSONDecoder().decode(AyahCatalog.self, from:raw)
         precondition(catalog.verses.count == 6236 && Set(catalog.verses.compactMap(\.surahNumber)).count == 114)
         precondition(Set(catalog.verses.map(\.id)).count == 6236)
-        if ReadingLanguage.publicEnglishOnly {
-            precondition(catalog.verses.allSatisfy { !$0.english.isEmpty && $0.urdu.isEmpty })
-            precondition(ReadingLanguage.available == [.english, .arabic])
+        if ReadingLanguage.publicUrduOnly {
+            precondition(catalog.verses.allSatisfy { $0.english.isEmpty && !$0.urdu.isEmpty })
+            precondition(ReadingLanguage.available == [.urdu, .arabic])
         } else {
             precondition(catalog.verses.allSatisfy { !$0.english.isEmpty && !$0.urdu.isEmpty })
         }

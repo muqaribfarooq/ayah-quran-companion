@@ -12,8 +12,8 @@
 
 - [x] Local universal DMG reproducible build script (not a distribution binary).
 
-## Public Arabic + English Mac beta (2.4)
-- [x] Separate Arabic + English data preparation; verified unchanged Arabic, original ClearQuran English, and empty Urdu fields.
-- [ ] Verify public DMG and publish only the Arabic + ClearQuran English profile.
+## Public Arabic + Urdu Mac beta (2.4.1)
+- [x] Separate Arabic + Urdu data preparation; verified unchanged Arabic, original QuranEnc Junagarhi Urdu and footnotes, and empty English fields.
+- [x] Verified public DMG with the Arabic + QuranEnc Junagarhi Urdu profile.
 - [ ] Developer ID signing, notarization and clean external Mac launch.
 - [ ] Verify translation redistribution rights before adding Pickthall English or Jalandhry Urdu to a public binary.

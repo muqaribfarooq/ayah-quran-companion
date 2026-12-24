@@ -54,7 +54,12 @@ struct VerseDetail: View {
             ScrollView {
                 VStack(spacing: 22) {
                     Text(verse.arabic).font(.system(size: 35)).multilineTextAlignment(.center).frame(maxWidth: .infinity).environment(\.layoutDirection, .rightToLeft)
-                    if let translation = language.translation(verse) { Text(translation).font(.title3).multilineTextAlignment(.center).frame(maxWidth: .infinity) }
+                    if let translation = language.translation(verse) { Text(translation).font(.title3).multilineTextAlignment(.center).frame(maxWidth: .infinity).environment(\.layoutDirection, language == .urdu ? .rightToLeft : .leftToRight) }
+                    if language == .urdu, let notes = verse.urduFootnotes, !notes.isEmpty {
+                        Divider()
+                        Text("Translation notes").font(.headline)
+                        Text(notes).font(.callout).frame(maxWidth: .infinity, alignment: .trailing).environment(\.layoutDirection, .rightToLeft)
+                    }
                 }.padding(24)
             }
             HStack {
@@ -62,11 +67,12 @@ struct VerseDetail: View {
                 Button {
                     var text = verse.arabic
                     if let translation = language.translation(verse) { text += "\n\n" + translation }
+                    if language == .urdu, let notes = verse.urduFootnotes, !notes.isEmpty { text += "\n\n" + notes }
                     text += "\n\nQuran " + verse.id + " · " + verse.surah
                     text += "\nArabic: Tanzil.net"
                     if language.translation(verse) != nil {
                         if language == .english { text += " · " + ReadingLanguage.englishCredit }
-                        if language == .urdu { text += " · Urdu: Jalandhry" }
+                        if language == .urdu { text += " · " + ReadingLanguage.urduCredit }
                     }
                     #if os(macOS)
                     NSPasteboard.general.clearContents()
@@ -79,7 +85,7 @@ struct VerseDetail: View {
                 Spacer()
                 if let url = URL(string: "https://quran.com/" + verse.id) { Link("Read in context ↗", destination: url) }
             }
-            Text(ReadingLanguage.publicEnglishOnly ? "Arabic: Tanzil · Translation by Talal Itani, ClearQuran.com" : "Arabic: Tanzil · English: Pickthall · Urdu: Jalandhry").font(.caption).foregroundStyle(.secondary)
+            Text(ReadingLanguage.publicUrduOnly ? "Arabic: Tanzil · Urdu: Muhammad Ibrahim Junagarhi, QuranEnc.com v1.1.3" : "Arabic: Tanzil · English: Pickthall · Urdu: Jalandhry").font(.caption).foregroundStyle(.secondary)
         }.padding(24).frame(minWidth: 480, idealWidth: 590, minHeight: 380, idealHeight: 480)
     }
 }
@@ -120,7 +126,7 @@ struct QuranBrowser: View {
                         Text("All surahs").tag(0)
                         ForEach(QuranLibrary.chapters) { v in Text("\(v.surahNumber ?? 0). \(v.surah)").tag(v.surahNumber ?? 0) }
                     }.frame(maxWidth: 240)
-                    TextField(ReadingLanguage.publicEnglishOnly ? "Search Arabic, English or 2:255" : "Search Arabic, Urdu, English or 2:255", text: $term).textFieldStyle(.roundedBorder)
+                    TextField(ReadingLanguage.publicUrduOnly ? "Search Arabic, Urdu or 2:255" : "Search Arabic, Urdu, English or 2:255", text: $term).textFieldStyle(.roundedBorder)
                 }
             }
             if found.isEmpty {

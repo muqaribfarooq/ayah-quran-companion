@@ -53,31 +53,31 @@ struct UrduAyahWidget: Widget {
         StaticConfiguration(kind: kind, provider: VerseProvider()) { VerseWidgetView(entry: $0, language: .urdu) }
             .configurationDisplayName("Daily Ayah · Urdu")
             .description("Arabic verse with Urdu translation on medium and large widgets.")
-            .supportedFamilies([.systemMedium, .systemLarge])
+            .supportedFamilies(ReadingLanguage.publicUrduOnly ? [.systemSmall, .systemMedium, .systemLarge] : [.systemMedium, .systemLarge])
     }
 }
 @main struct AyahWidgets: WidgetBundle {
     var body: some Widget {
+        #if !AYAH_PUBLIC_URDU
         EnglishAyahWidget()
-        #if !AYAH_PUBLIC_ENGLISH
-        UrduAyahWidget()
         #endif
+        UrduAyahWidget()
         HijriDateWidget()
         CombinedAyahWidget()
     }
 }
 
 enum WidgetTranslation: String, AppEnum {
-    #if AYAH_PUBLIC_ENGLISH
-    case english, arabic
+    #if AYAH_PUBLIC_URDU
+    case urdu, arabic
     #else
     case english, urdu, arabic
     #endif
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Translation"
-    #if AYAH_PUBLIC_ENGLISH
-    static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [.english: "English", .arabic: "Arabic only"]
-    static var defaultTranslation: Self { .english }
-    var language: ReadingLanguage { self == .english ? .english : .arabic }
+    #if AYAH_PUBLIC_URDU
+    static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [.urdu: "Urdu", .arabic: "Arabic only"]
+    static var defaultTranslation: Self { .urdu }
+    var language: ReadingLanguage { self == .urdu ? .urdu : .arabic }
     #else
     static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [.english: "English", .urdu: "Urdu", .arabic: "Arabic only"]
     static var defaultTranslation: Self { .english }
@@ -89,8 +89,8 @@ struct HijriWidgetIntent: WidgetConfigurationIntent {
     static var description = IntentDescription("Choose your region or calendar and adjust the date.")
     @Parameter(title: "Calendar", default: .kashmir) var method: HijriMethod
     @Parameter(title: "Day correction", default: .zero) var correction: HijriCorrection
-    #if AYAH_PUBLIC_ENGLISH
-    @Parameter(title: "Translation", default: .english) var translation: WidgetTranslation
+    #if AYAH_PUBLIC_URDU
+    @Parameter(title: "Translation", default: .urdu) var translation: WidgetTranslation
     #else
     @Parameter(title: "Translation", default: .english) var translation: WidgetTranslation
     #endif
@@ -149,7 +149,7 @@ struct CombinedAyahWidget: Widget {
                 }.font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7)
                 AyahCard(verse: entry.verse, language: entry.language)
             }.containerBackground(for: .widget) { widgetBackgroundColor }
-        }.configurationDisplayName("Ayah & Hijri").description("Today's complete ayah with a configurable Hijri date.").supportedFamilies([.systemMedium, .systemLarge])
+        }.configurationDisplayName("Ayah & Hijri").description("Today's complete ayah with a configurable Hijri date.").supportedFamilies(ReadingLanguage.publicUrduOnly ? [.systemSmall, .systemMedium, .systemLarge] : [.systemMedium, .systemLarge])
     }
 }
 

@@ -6,6 +6,7 @@ struct Ayah: Codable, Identifiable, Equatable {
     let arabic: String
     let english: String
     let urdu: String
+    let urduFootnotes: String?
     let surahNumber: Int?
     let ayahNumber: Int?
     let surahArabic: String?
@@ -42,15 +43,16 @@ enum ReadingLanguage: String, CaseIterable, Identifiable {
     case english = "English", urdu = "Urdu", arabic = "Arabic only"
     var id: String { rawValue }
     static var available: [Self] {
-        #if AYAH_PUBLIC_ENGLISH
-        return [.english, .arabic]
+        #if AYAH_PUBLIC_URDU
+        return [.urdu, .arabic]
         #else
         return allCases
         #endif
     }
     static var defaultLanguage: Self { available.first ?? .arabic }
-    static var publicEnglishOnly: Bool { available == [.english, .arabic] }
-    static var englishCredit: String { publicEnglishOnly ? "Translation by Talal Itani, ClearQuran.com" : "English: Pickthall" }
+    static var publicUrduOnly: Bool { available == [.urdu, .arabic] }
+    static var englishCredit: String { "English: Pickthall" }
+    static var urduCredit: String { publicUrduOnly ? "Urdu: Muhammad Ibrahim Junagarhi · QuranEnc.com v1.1.3" : "Urdu: Jalandhry" }
     func translation(_ verse: Ayah) -> String? {
         guard Self.available.contains(self) else { return nil }
         let result: String?

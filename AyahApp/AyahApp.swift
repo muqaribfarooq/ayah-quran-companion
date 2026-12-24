@@ -87,7 +87,7 @@ struct ReaderView: View {
             HStack {
                 Link("Arabic: Tanzil Project", destination: URL(string: "https://tanzil.net")!)
                 Spacer()
-                if ReadingLanguage.publicEnglishOnly { Link("English · Talal Itani", destination: URL(string: "https://clearquran.com")!) } else { Link("Pickthall / Jalandhry translations", destination: URL(string: "https://tanzil.net/trans/")!) }
+                if ReadingLanguage.publicUrduOnly { Link("Urdu · QuranEnc v1.1.3", destination: URL(string: "https://quranenc.com/ur/browse/urdu_junagarhi")!) } else { Link("Pickthall / Jalandhry translations", destination: URL(string: "https://tanzil.net/trans/")!) }
             }.font(.caption)
         }.padding(22)
         }
@@ -129,7 +129,7 @@ struct AboutAyahView: View {
                     Image("AyahBrand").resizable().scaledToFit().frame(width:78,height:78).accessibilityLabel("Ayah logo")
                     VStack(alignment:.leading,spacing:4) {
                         Text("Ayah").font(.system(size:32,weight:.semibold,design:.serif))
-                        Text("Version " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.4")).foregroundStyle(.secondary)
+                        Text("Version " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.4.1")).foregroundStyle(.secondary)
                         Text("Created by Muqarib Farooq").font(.caption)
                         Link("@muqaribfarooq on GitHub", destination: URL(string:"https://github.com/muqaribfarooq")!).font(.caption)
                         Link("Ayah source repository ↗", destination: URL(string:"https://github.com/muqaribfarooq/ayah-quran-companion")!).font(.caption)
@@ -138,8 +138,8 @@ struct AboutAyahView: View {
                 }
                 GroupBox("Built for quiet reading") {
                     VStack(alignment:.leading,spacing:8) {
-                        Text(ReadingLanguage.publicEnglishOnly ? "Public Arabic & English edition · 114 surahs · 6,236 indexed verses." : "114 surahs · 6,236 indexed verses · Arabic, Urdu and English.")
-                        if ReadingLanguage.publicEnglishOnly { Text("English: ClearQuran (Allah Edition). Urdu is not bundled in this public beta.").foregroundStyle(.secondary) }
+                        Text(ReadingLanguage.publicUrduOnly ? "Public Arabic & Urdu edition · 114 surahs · 6,236 indexed verses." : "114 surahs · 6,236 indexed verses · Arabic, Urdu and English.")
+                        if ReadingLanguage.publicUrduOnly { Text("Urdu: Muhammad Ibrahim Junagarhi, supervised by the Rowwad Translation Center. The QuranEnc edition preserves all translation text and footnotes. English is not bundled.").foregroundStyle(.secondary) }
                         Text("Native SwiftUI, WidgetKit and App Intents. Reading works offline. No account, ads, analytics or location permission.")
                         Text("Bookmarks and preferences remain on this device.")
                     }.font(.callout).frame(maxWidth:.infinity,alignment:.leading).padding(8)
@@ -147,9 +147,9 @@ struct AboutAyahView: View {
                 GroupBox("Sources and limitations") {
                     VStack(alignment:.leading,spacing:10) {
                         Link("Tanzil Project · Arabic text license",destination:URL(string:"https://tanzil.net/docs/Text_License")!)
-                        if ReadingLanguage.publicEnglishOnly {
-                            Link("Translation by Talal Itani, ClearQuran.com",destination:URL(string:"https://clearquran.com")!)
-                            Link("ClearQuran · CC BY-ND 4.0 and additional permissions",destination:URL(string:"https://clearquran.com/download/")!)
+                        if ReadingLanguage.publicUrduOnly {
+                            Link("Urdu: Muhammad Ibrahim Junagarhi · QuranEnc.com v1.1.3",destination:URL(string:"https://quranenc.com/ur/browse/urdu_junagarhi")!)
+                            Link("QuranEnc redistribution terms",destination:URL(string:"https://quranenc.com/en/home/about/terms-policies")!)
                         } else { Link("Pickthall and Jalandhry · translation terms",destination:URL(string:"https://tanzil.net/trans/")!) }
                         Link("AlQuran Cloud · surah metadata",destination:URL(string:"https://alquran.cloud/api")!)
                         Text("Translations are interpretations of the Quran. Sighting references are dated; calculated dates and manual adjustments are labeled and are not an official announcement. History is a selected, sourced collection.")

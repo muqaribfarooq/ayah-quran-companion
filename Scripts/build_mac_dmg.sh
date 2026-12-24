@@ -4,14 +4,14 @@ set -euo pipefail
 if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "Run this on a Mac with Xcode installed." >&2; exit 2
 fi
-if [[ "${1:-}" != "--accept-terms" || $# -gt 2 || ( $# -eq 2 && "${2:-}" != "--public-english" ) ]]; then
+if [[ "${1:-}" != "--accept-terms" || $# -gt 2 || ( $# -eq 2 && "${2:-}" != "--public-urdu" ) ]]; then
   cat >&2 <<'HELP'
 Review the source terms before building:
   https://tanzil.net/docs/Text_License
   https://tanzil.net/trans/
 For your local non-commercial test build:
   bash Scripts/build_mac_dmg.sh --accept-terms
-For the public Arabic + English beta: bash Scripts/build_mac_dmg.sh --accept-terms --public-english
+For the public Arabic + Urdu beta: bash Scripts/build_mac_dmg.sh --accept-terms --public-urdu
 Requires Xcode and Python 3.
 HELP
   exit 2
@@ -26,10 +26,10 @@ flags=()
 profile=()
 volume="Ayah (Local Test)"
 out="$root/dist/Ayah-Mac-Local-Test.dmg"
-if [[ "${2:-}" == "--public-english" ]]; then
+if [[ "${2:-}" == "--public-urdu" ]]; then
   public=1
-  flags=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=AYAH_PUBLIC_ENGLISH")
-  profile=(--public-english)
+  flags=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=AYAH_PUBLIC_URDU")
+  profile=(--public-urdu)
   volume="Ayah (Public Beta)"
   out="$root/dist/Ayah-Mac-Public-Beta.dmg"
 fi
@@ -71,8 +71,8 @@ Source: https://github.com/muqaribfarooq/ayah-quran-companion
 NOTICE
 if [[ "$public" == 1 ]]; then
   cat > "$work/staging/Read Me.txt" <<'PUBLIC'
-Ayah 2.4 — public Arabic + English macOS beta
-Arabic: Tanzil Project, unchanged and attributed. English: Translation by Talal Itani, ClearQuran.com (Allah Edition), CC BY-ND 4.0 with additional permissions. Urdu is not bundled.
+Ayah 2.4.1 — public Arabic + Urdu macOS beta
+Arabic: Tanzil Project, unchanged and attributed. Urdu: Muhammad Ibrahim Junagarhi, QuranEnc.com v1.1.3, supervised by Rowwad Translation Center. Translation and footnotes unchanged. English is not bundled.
 This universal app is ad-hoc signed, not notarized. macOS Gatekeeper may block opening it or its widget; do not disable system security protections. A signed public release is planned.
 Source: https://github.com/muqaribfarooq/ayah-quran-companion
 PUBLIC
@@ -86,7 +86,7 @@ test -d "$mount/Ayah.app/Contents/PlugIns/AyahWidget.appex"
 test -f "$mount/Ayah.app/Contents/Resources/QuranLibrary.json"
 test -L "$mount/Applications"
 if [[ "$public" == 1 ]]; then
-  python3 -c 'import json,sys,pathlib; p=pathlib.Path(sys.argv[1]); files=[p/"Contents/Resources/QuranLibrary.json",p/"Contents/Resources/Ayahs.json",p/"Contents/PlugIns/AyahWidget.appex/Contents/Resources/Ayahs.json"]; rows=[json.loads(f.read_text())["verses"] for f in files]; assert [len(v) for v in rows]==[6236,25,25]; assert all(x["arabic"] and x["english"] and not x["urdu"] for v in rows for x in v); print("Verified Arabic + English data and no Urdu in app and widget.")' "$mount/Ayah.app"
+  python3 -c 'import json,sys,pathlib; p=pathlib.Path(sys.argv[1]); files=[p/"Contents/Resources/QuranLibrary.json",p/"Contents/Resources/Ayahs.json",p/"Contents/PlugIns/AyahWidget.appex/Contents/Resources/Ayahs.json"]; rows=[json.loads(f.read_text())["verses"] for f in files]; assert [len(v) for v in rows]==[6236,25,25]; assert all(x["arabic"] and not x["english"] and x["urdu"] for v in rows for x in v); print("Verified Arabic + Urdu data and no English in app and widget.")' "$mount/Ayah.app"
 fi
 hdiutil detach "$mount" >/dev/null
 mounted=0
