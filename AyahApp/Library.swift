@@ -64,8 +64,10 @@ struct VerseDetail: View {
                     if let translation = language.translation(verse) { text += "\n\n" + translation }
                     text += "\n\nQuran " + verse.id + " · " + verse.surah
                     text += "\nArabic: Tanzil.net"
-                    if language == .english { text += " · English: Pickthall" }
-                    if language == .urdu { text += " · Urdu: Jalandhry" }
+                    if language.translation(verse) != nil {
+                        if language == .english { text += " · " + ReadingLanguage.englishCredit }
+                        if language == .urdu { text += " · Urdu: Jalandhry" }
+                    }
                     #if os(macOS)
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(text,forType:.string)
@@ -77,7 +79,7 @@ struct VerseDetail: View {
                 Spacer()
                 if let url = URL(string: "https://quran.com/" + verse.id) { Link("Read in context ↗", destination: url) }
             }
-            Text("Arabic: Tanzil · English: Pickthall · Urdu: Jalandhry").font(.caption).foregroundStyle(.secondary)
+            Text(ReadingLanguage.publicEnglishOnly ? "Arabic: Tanzil · Translation by Talal Itani, ClearQuran.com" : "Arabic: Tanzil · English: Pickthall · Urdu: Jalandhry").font(.caption).foregroundStyle(.secondary)
         }.padding(24).frame(minWidth: 480, idealWidth: 590, minHeight: 380, idealHeight: 480)
     }
 }
@@ -118,7 +120,7 @@ struct QuranBrowser: View {
                         Text("All surahs").tag(0)
                         ForEach(QuranLibrary.chapters) { v in Text("\(v.surahNumber ?? 0). \(v.surah)").tag(v.surahNumber ?? 0) }
                     }.frame(maxWidth: 240)
-                    TextField("Search Arabic, Urdu, English or 2:255", text: $term).textFieldStyle(.roundedBorder)
+                    TextField(ReadingLanguage.publicEnglishOnly ? "Search Arabic, English or 2:255" : "Search Arabic, Urdu, English or 2:255", text: $term).textFieldStyle(.roundedBorder)
                 }
             }
             if found.isEmpty {

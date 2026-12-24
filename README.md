@@ -4,7 +4,13 @@ A quiet, native Quran reader and desktop/Home Screen widget. Created by **[Muqar
 
 ![Ayah icon](Artwork/AyahLogo.png)
 
-## Features
+## Public macOS edition (2.4 beta)
+
+**Arabic + English public edition:** 6,236 unchanged Arabic ayahs with ClearQuran English, Arabic/English search and bookmarks, daily ayah widget, adjustable Hijri calendar and combined widget, and sourced Hijri history. English uses the explicitly redistributable ClearQuran (Allah Edition) by Talal Itani. Urdu is omitted pending redistribution clarification. The full multilingual source build remains available for personal non-commercial use.
+
+The prebuilt Mac beta is ad-hoc signed, not notarized, and may be blocked by Gatekeeper on other Macs; this is not a guaranteed one-click installation. Do not disable system security. See [GitHub Releases](https://github.com/muqaribfarooq/ayah-quran-companion/releases).
+
+## Features (full local source edition)
 - Daily offline ayah widgets in Arabic, English and Urdu; separate Hijri date and combined widget.
 - Full Quran reader (114 surahs / 6,236 verses), multilingual search, verse information, bookmarks, exact reference search, copy ayah and continue reading.
 - Adjustable Hijri calendar: Kashmir, Pakistan and UK dated sighting references, tabular or Umm al-Qura estimates; ±2 days correction. Manual adjustment and estimate labels, not a live sighting service or automatic sunset date.
@@ -17,7 +23,7 @@ A quiet, native Quran reader and desktop/Home Screen widget. Created by **[Muqar
 | macOS | [ZIP source for Mac](https://github.com/muqaribfarooq/ayah-quran-companion/archive/refs/heads/main.zip) | [Build on Mac](Docs/INSTALL_MAC.md) |
 | iPadOS | [ZIP source for iPad](https://github.com/muqaribfarooq/ayah-quran-companion/archive/refs/heads/main.zip) | [Build on your iPad](Docs/INSTALL_IPAD.md) |
 
-Both links download the same universal Xcode project, not a pre-signed app binary. Downloadable signed binaries will be considered after data redistribution rights, distribution signing, and real iPad testing are complete.
+Both links download the same universal Xcode project, not a pre-signed app binary. The separate public Arabic + English Mac beta includes ClearQuran English but no Urdu. Developer ID signing and notarization, and real iPad testing, remain pending.
 
 ## Quick install from Terminal (Mac)
 
@@ -32,7 +38,7 @@ open dist/Ayah-Mac-Local-Test.dmg
 
 Drag Ayah into Applications, then open it and add the widgets from Edit Widgets. If you already have Ayah installed, keep that copy until you choose to replace it. This builds the app on your own Mac; it does not download a prebuilt app, and no ChatGPT subscription is required.
 
-## Homebrew source builder (beta)
+## Homebrew source builder (beta, optional developer tool)
 
 This project's repository doubles as a third-party Homebrew tap. On macOS 14+, install full Xcode, open it once to complete setup, and run:
 
@@ -47,7 +53,7 @@ Homebrew installs the checksum-pinned source and the `ayah-build` command (with 
 ayah-build --accept-terms && open Ayah-Mac-Local-Test.dmg
 ```
 
-Drag Ayah into Applications, then add its widgets. The command builds and verifies the app locally from original sources, without replacing an existing DMG or installed app. The package is a third-party **source builder beta**, not an official Homebrew cask or signed public binary. The portable wrapper tests pass; full Homebrew installation on a Mac still needs verification. The same underlying DMG builder was previously tested on macOS. To remove the helper: `brew uninstall muqaribfarooq/ayah/ayah-builder` (this will not remove an Ayah app you copied manually).
+Drag Ayah into Applications, then add its widgets. The command builds and verifies the app locally from original sources, without replacing an existing DMG or installed app. The package is a third-party **source builder beta** for the earlier 2.3 multilingual personal build, not the Arabic + English public binary or an official Homebrew cask. The portable wrapper tests pass; full Homebrew installation on a Mac still needs verification. The same underlying DMG builder was previously tested on macOS. To remove the helper: `brew uninstall muqaribfarooq/ayah/ayah-builder` (this will not remove an Ayah app you copied manually).
 
 ## Build your local copy (free)
 Requires macOS with Xcode and Python 3. The app supports macOS 14+ and iPadOS 17+.
@@ -65,6 +71,16 @@ Requires macOS with Xcode and Python 3. The app supports macOS 14+ and iPadOS 17
 ### Prefer a local DMG?
 After installing Xcode and reviewing the non-commercial data terms, use `bash Scripts/build_mac_dmg.sh --accept-terms`. It creates and verifies a local-only universal Mac disk image, without modifying your installed app.
 
+## Rebuild the public Arabic + English beta
+
+From this source directory (full Xcode required), after reviewing the Arabic text license:
+
+```sh
+bash Scripts/build_mac_dmg.sh --accept-terms --public-english
+```
+
+The separate profile downloads verified original Arabic text and ClearQuran English, and verifies that the app and widget contain no Urdu. Output: `dist/Ayah-Mac-Public-Beta.dmg`.
+
 ## Verification
 The native Apple Silicon Mac app was installed and launched; the iPad simulator SDK and unsigned arm64 physical-device build compiled. No iPad simulator runtime or physical iPad was available to test the UI. Native Swift tests cover local Hijri dates, correction, expired reference fallback, historical lookup and complete Quran data decoding. Run:
 ```sh
@@ -73,6 +89,6 @@ xcrun swiftc -parse-as-library Shared/Ayah.swift Shared/Hijri.swift AyahApp/Libr
 ```
 
 ## Distribution
-This is a source project, not an App Store release. The build generated locally is for personal use. Public Mac binaries should be Developer ID signed and notarized, and public iPad distribution requires the appropriate Apple Developer Program distribution route. Do not disable Gatekeeper. Review all translation reuse rights before publishing any compiled binary containing them.
+This is not an App Store release. The full multilingual build generated locally is for personal non-commercial use. The public Arabic + English beta is ad-hoc signed and not notarized; Developer ID signing and notarization are required for a dependable consumer release. Public iPad distribution requires the appropriate Apple Developer Program distribution route. Do not disable Gatekeeper. Review all translation reuse rights before publishing any compiled binary containing them.
 
 [Data sources and terms](DATA_SOURCES.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md). Original app source code and project artwork are [MIT licensed](LICENSE); third-party Quran text, translations and metadata are not covered by MIT and are excluded from this repository.

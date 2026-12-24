@@ -19,6 +19,13 @@ import Foundation
         let catalog = try JSONDecoder().decode(AyahCatalog.self, from:raw)
         precondition(catalog.verses.count == 6236 && Set(catalog.verses.compactMap(\.surahNumber)).count == 114)
         precondition(Set(catalog.verses.map(\.id)).count == 6236)
+        if ReadingLanguage.publicEnglishOnly {
+            precondition(catalog.verses.allSatisfy { !$0.english.isEmpty && $0.urdu.isEmpty })
+            precondition(ReadingLanguage.available == [.english, .arabic])
+        } else {
+            precondition(catalog.verses.allSatisfy { !$0.english.isEmpty && !$0.urdu.isEmpty })
+        }
+        precondition(catalog.verses.allSatisfy { !$0.arabic.isEmpty })
         precondition(catalog.verses.first?.id == "1:1" && catalog.verses.last?.id == "114:6")
         precondition(QuranLibrary.exactReference("2:2") == "2:2")
         precondition(QuranLibrary.exactReference("02 : 255") == "2:255")

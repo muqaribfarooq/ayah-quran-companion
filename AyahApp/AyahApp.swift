@@ -11,7 +11,7 @@ import WidgetKit
     }
 }
 struct ReaderView: View {
-    @AppStorage("readingLanguage") private var language = ReadingLanguage.english
+    @AppStorage("readingLanguage") private var language = ReadingLanguage.defaultLanguage
     @AppStorage("hijriMethod") private var method = HijriMethod.kashmir
     @AppStorage("hijriCorrection") private var correction = 0
     @AppStorage("bookmarks") private var bookmarks = ""
@@ -34,7 +34,7 @@ struct ReaderView: View {
                 }
                 Spacer()
                 Picker("Translation", selection: $language) {
-                    ForEach(ReadingLanguage.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(ReadingLanguage.available) { Text($0.rawValue).tag($0) }
                 }.frame(width: 180)
             }.padding(20)
             Divider()
@@ -50,10 +50,12 @@ struct ReaderView: View {
             .frame(minWidth: 640, minHeight: 560)
             #endif
             .tint(.teal)
+            .onAppear { if !ReadingLanguage.available.contains(language) { language = .defaultLanguage } }
             .onReceive(timer) { now = $0 }
             .sheet(item: $detail) { v in VerseDetail(verse: v, language: language, bookmarks: $bookmarks) }
     }
     var daily: some View {
+        ScrollView {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
@@ -85,9 +87,10 @@ struct ReaderView: View {
             HStack {
                 Link("Arabic: Tanzil Project", destination: URL(string: "https://tanzil.net")!)
                 Spacer()
-                Link("Pickthall / Jalandhry translations", destination: URL(string: "https://tanzil.net/trans/")!)
+                if ReadingLanguage.publicEnglishOnly { Link("English · Talal Itani", destination: URL(string: "https://clearquran.com")!) } else { Link("Pickthall / Jalandhry translations", destination: URL(string: "https://tanzil.net/trans/")!) }
             }.font(.caption)
         }.padding(22)
+        }
     }
     var hijri: some View {
         ScrollView {
@@ -126,7 +129,7 @@ struct AboutAyahView: View {
                     Image("AyahBrand").resizable().scaledToFit().frame(width:78,height:78).accessibilityLabel("Ayah logo")
                     VStack(alignment:.leading,spacing:4) {
                         Text("Ayah").font(.system(size:32,weight:.semibold,design:.serif))
-                        Text("Version " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.2")).foregroundStyle(.secondary)
+                        Text("Version " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "2.4")).foregroundStyle(.secondary)
                         Text("Created by Muqarib Farooq").font(.caption)
                         Link("@muqaribfarooq on GitHub", destination: URL(string:"https://github.com/muqaribfarooq")!).font(.caption)
                         Link("Ayah source repository ↗", destination: URL(string:"https://github.com/muqaribfarooq/ayah-quran-companion")!).font(.caption)
@@ -135,7 +138,8 @@ struct AboutAyahView: View {
                 }
                 GroupBox("Built for quiet reading") {
                     VStack(alignment:.leading,spacing:8) {
-                        Text("114 surahs · 6,236 indexed verses · Arabic, Urdu and English.")
+                        Text(ReadingLanguage.publicEnglishOnly ? "Public Arabic & English edition · 114 surahs · 6,236 indexed verses." : "114 surahs · 6,236 indexed verses · Arabic, Urdu and English.")
+                        if ReadingLanguage.publicEnglishOnly { Text("English: ClearQuran (Allah Edition). Urdu is not bundled in this public beta.").foregroundStyle(.secondary) }
                         Text("Native SwiftUI, WidgetKit and App Intents. Reading works offline. No account, ads, analytics or location permission.")
                         Text("Bookmarks and preferences remain on this device.")
                     }.font(.callout).frame(maxWidth:.infinity,alignment:.leading).padding(8)
@@ -143,7 +147,10 @@ struct AboutAyahView: View {
                 GroupBox("Sources and limitations") {
                     VStack(alignment:.leading,spacing:10) {
                         Link("Tanzil Project · Arabic text license",destination:URL(string:"https://tanzil.net/docs/Text_License")!)
-                        Link("Pickthall and Jalandhry · translation terms",destination:URL(string:"https://tanzil.net/trans/")!)
+                        if ReadingLanguage.publicEnglishOnly {
+                            Link("Translation by Talal Itani, ClearQuran.com",destination:URL(string:"https://clearquran.com")!)
+                            Link("ClearQuran · CC BY-ND 4.0 and additional permissions",destination:URL(string:"https://clearquran.com/download/")!)
+                        } else { Link("Pickthall and Jalandhry · translation terms",destination:URL(string:"https://tanzil.net/trans/")!) }
                         Link("AlQuran Cloud · surah metadata",destination:URL(string:"https://alquran.cloud/api")!)
                         Text("Translations are interpretations of the Quran. Sighting references are dated; calculated dates and manual adjustments are labeled and are not an official announcement. History is a selected, sourced collection.")
                     }.font(.callout).frame(maxWidth:.infinity,alignment:.leading).padding(8)

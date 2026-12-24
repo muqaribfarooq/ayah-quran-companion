@@ -57,21 +57,43 @@ struct UrduAyahWidget: Widget {
     }
 }
 @main struct AyahWidgets: WidgetBundle {
-    var body: some Widget { EnglishAyahWidget(); UrduAyahWidget(); HijriDateWidget(); CombinedAyahWidget() }
+    var body: some Widget {
+        EnglishAyahWidget()
+        #if !AYAH_PUBLIC_ENGLISH
+        UrduAyahWidget()
+        #endif
+        HijriDateWidget()
+        CombinedAyahWidget()
+    }
 }
 
 enum WidgetTranslation: String, AppEnum {
+    #if AYAH_PUBLIC_ENGLISH
+    case english, arabic
+    #else
     case english, urdu, arabic
+    #endif
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Translation"
+    #if AYAH_PUBLIC_ENGLISH
+    static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [.english: "English", .arabic: "Arabic only"]
+    static var defaultTranslation: Self { .english }
+    var language: ReadingLanguage { self == .english ? .english : .arabic }
+    #else
     static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [.english: "English", .urdu: "Urdu", .arabic: "Arabic only"]
+    static var defaultTranslation: Self { .english }
     var language: ReadingLanguage { switch self { case .english: .english; case .urdu: .urdu; case .arabic: .arabic } }
+    #endif
 }
 struct HijriWidgetIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Local Hijri date"
     static var description = IntentDescription("Choose your region or calendar and adjust the date.")
     @Parameter(title: "Calendar", default: .kashmir) var method: HijriMethod
     @Parameter(title: "Day correction", default: .zero) var correction: HijriCorrection
+    #if AYAH_PUBLIC_ENGLISH
     @Parameter(title: "Translation", default: .english) var translation: WidgetTranslation
+    #else
+    @Parameter(title: "Translation", default: .english) var translation: WidgetTranslation
+    #endif
 }
 struct HijriWidgetEntry: TimelineEntry {
     let date: Date

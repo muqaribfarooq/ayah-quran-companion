@@ -38,7 +38,7 @@ struct AyahCard: View {
                 HStack(spacing: 5) {
                     Text(verse.surah).fontWeight(.medium)
                     Spacer(minLength: 2)
-                    Text("Tanzil.net")
+                    Text(ReadingLanguage.publicEnglishOnly && !compact && language == .english ? "ClearQuran.com · Tanzil.net" : "Tanzil.net")
                 }
                 .font(.system(size: compact ? 9 : 10))
                 .foregroundStyle(.secondary)

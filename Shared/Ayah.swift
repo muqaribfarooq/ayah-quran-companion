@@ -41,7 +41,20 @@ struct AyahCatalog: Decodable {
 enum ReadingLanguage: String, CaseIterable, Identifiable {
     case english = "English", urdu = "Urdu", arabic = "Arabic only"
     var id: String { rawValue }
+    static var available: [Self] {
+        #if AYAH_PUBLIC_ENGLISH
+        return [.english, .arabic]
+        #else
+        return allCases
+        #endif
+    }
+    static var defaultLanguage: Self { available.first ?? .arabic }
+    static var publicEnglishOnly: Bool { available == [.english, .arabic] }
+    static var englishCredit: String { publicEnglishOnly ? "Translation by Talal Itani, ClearQuran.com" : "English: Pickthall" }
     func translation(_ verse: Ayah) -> String? {
-        switch self { case .english: return verse.english; case .urdu: return verse.urdu; case .arabic: return nil }
+        guard Self.available.contains(self) else { return nil }
+        let result: String?
+        switch self { case .english: result = verse.english; case .urdu: result = verse.urdu; case .arabic: result = nil }
+        return result.flatMap { $0.isEmpty ? nil : $0 }
     }
 }
